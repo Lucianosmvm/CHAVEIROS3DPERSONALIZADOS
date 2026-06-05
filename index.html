@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chaveiros 3D Personalizados</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://unpkg.com">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">🔗</div>
+      <div class="brand-text">
+        <strong>CHAVEIROS 3D</strong>
+        <span>PERSONALIZADOS</span>
+      </div>
+    </div>
+    <nav class="steps">
+      <span class="step active"><i>1</i> Personalizar</span>
+      <span class="step"><i>2</i> Visualizar</span>
+      <span class="step"><i>3</i> Exportar</span>
+    </nav>
+    <a class="github" href="#" target="_blank" rel="noopener">
+      <span>⌥</span>
+      <div><strong>GitHub</strong><small>Ver projeto</small></div>
+    </a>
+  </header>
+
+  <main class="layout">
+    <!-- ESQUERDA: controles -->
+    <aside class="panel controls">
+      <label class="field">
+        <span class="field-label">NOME</span>
+        <input id="nome" type="text" value="LUCIANO" maxlength="14" autocomplete="off">
+      </label>
+
+      <div class="field">
+        <span class="field-label">MODELO</span>
+        <div id="modelos" class="model-grid"></div>
+      </div>
+
+      <label class="field">
+        <span class="field-label">FONTE</span>
+        <select id="fonte"></select>
+      </label>
+
+      <div class="field">
+        <span class="field-label">ESPESSURA</span>
+        <div class="slider-row">
+          <input id="espessura" type="range" min="2" max="8" step="0.5" value="4">
+          <output id="espessura-val">4 mm</output>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">TAMANHO DO TEXTO</span>
+        <div class="slider-row">
+          <input id="tamanho" type="range" min="50" max="150" step="5" value="100">
+          <output id="tamanho-val">100 %</output>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">ALTURA DO RELEVO (TEXTO)</span>
+        <div class="slider-row">
+          <input id="relevo" type="range" min="0.5" max="4" step="0.5" value="2">
+          <output id="relevo-val">2 mm</output>
+        </div>
+      </div>
+
+      <button id="gerar" class="btn-primary">⬇ GERAR STL</button>
+    </aside>
+
+    <!-- DIREITA: preview + info -->
+    <section class="stage">
+      <div class="preview-head">
+        <span class="preview-title">PREVIEW 3D</span>
+        <button id="autorotate" class="btn-ghost">⟳ Girar Automaticamente</button>
+      </div>
+
+      <div class="viewport-wrap">
+        <div class="viewport-tools">
+          <button id="t-reset" title="Resetar câmera">⟲</button>
+          <button id="t-pan" title="Mover">✋</button>
+          <button id="t-zoom" title="Zoom">🔍</button>
+          <button id="t-full" title="Tela cheia">⛶</button>
+        </div>
+        <div id="viewport"></div>
+        <div id="loading" class="loading">Carregando…</div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-head">🧊 ESPECIFICAÇÕES</div>
+          <ul>
+            <li>Largura: <b id="s-largura">—</b></li>
+            <li>Altura: <b id="s-altura">—</b></li>
+            <li>Espessura: <b id="s-espessura">—</b></li>
+            <li>Peso estimado: <b id="s-peso">—</b></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-head">▦ INFORMAÇÕES</div>
+          <ul>
+            <li>Formato: <b>STL (binário)</b></li>
+            <li>Unidades: <b>Milímetros</b></li>
+            <li>Malha: <b id="s-tris">—</b></li>
+            <li>Volume: <b id="s-vol">—</b></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-head">💡 DICAS DE IMPRESSÃO</div>
+          <ul>
+            <li>Camada: <b>0.20 mm</b></li>
+            <li>Preenchimento: <b>20%</b></li>
+            <li>Suporte: <b>Não necessário</b></li>
+            <li>Tempo estimado: <b id="s-tempo">—</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

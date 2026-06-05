@@ -1,0 +1,184 @@
+:root {
+  --bg: #0e1116;
+  --panel: #151a21;
+  --panel-2: #1b212a;
+  --line: #232b35;
+  --text: #e6edf3;
+  --muted: #8b97a7;
+  --green: #4caf2f;
+  --green-2: #6fd84a;
+  --green-dim: #2f6f1f;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* ---------- Topbar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  background: linear-gradient(180deg, #11161d, #0e1116);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-logo {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  background: var(--green); border-radius: 10px; font-size: 20px;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-text strong { font-size: 18px; letter-spacing: .5px; }
+.brand-text span { font-size: 11px; color: var(--green-2); letter-spacing: 2px; }
+
+.steps { display: flex; gap: 26px; }
+.step { display: flex; align-items: center; gap: 8px; color: var(--muted); font-weight: 500; }
+.step i {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; font-style: normal; font-size: 12px;
+  background: var(--panel-2); color: var(--muted);
+}
+.step.active { color: var(--green-2); }
+.step.active i { background: var(--green); color: #fff; }
+
+.github { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; }
+.github small { display: block; color: var(--muted); font-size: 11px; }
+
+/* ---------- Layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 18px;
+  padding: 18px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* ---------- Controls ---------- */
+.controls { padding: 18px; display: flex; flex-direction: column; gap: 18px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field-label { font-size: 11px; letter-spacing: 1px; color: var(--muted); font-weight: 600; }
+
+#nome, select {
+  width: 100%;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 12px 12px;
+  font-size: 16px;
+  outline: none;
+}
+#nome:focus, select:focus { border-color: var(--green); }
+
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.model-btn {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 2px 6px;
+  cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  color: var(--muted);
+  transition: .12s;
+}
+.model-btn:hover { border-color: var(--green-dim); }
+.model-btn.active { border-color: var(--green); background: #16241420; color: var(--text); box-shadow: 0 0 0 1px var(--green) inset; }
+.model-btn svg, .model-btn .ico { width: 26px; height: 22px; }
+.model-btn span { font-size: 10px; }
+
+.slider-row { display: flex; align-items: center; gap: 10px; }
+input[type=range] {
+  -webkit-appearance: none; appearance: none;
+  flex: 1; height: 4px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--green) 0 50%, var(--line) 50% 100%);
+  outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--green-2); cursor: pointer; border: 2px solid #0e1116;
+}
+output {
+  min-width: 56px; text-align: center;
+  background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 4px; font-size: 12px;
+}
+
+.btn-primary {
+  margin-top: 6px;
+  background: var(--green); color: #fff;
+  border: none; border-radius: 10px;
+  padding: 14px; font-size: 15px; font-weight: 700;
+  cursor: pointer; letter-spacing: .5px;
+  transition: .12s;
+}
+.btn-primary:hover { background: var(--green-2); }
+.btn-primary:disabled { opacity: .5; cursor: progress; }
+
+/* ---------- Stage ---------- */
+.stage { display: flex; flex-direction: column; gap: 16px; }
+.preview-head { display: flex; align-items: center; justify-content: space-between; }
+.preview-title { color: var(--green-2); font-weight: 700; letter-spacing: 1px; }
+.btn-ghost {
+  background: transparent; border: 1px solid var(--line); color: var(--text);
+  border-radius: 8px; padding: 8px 12px; cursor: pointer; font-size: 12px;
+}
+.btn-ghost:hover, .btn-ghost.active { border-color: var(--green); color: var(--green-2); }
+
+.viewport-wrap {
+  position: relative;
+  background: radial-gradient(120% 120% at 50% 0%, #1a2230, #0c0f14);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  height: 460px;
+  overflow: hidden;
+}
+#viewport { position: absolute; inset: 0; }
+.viewport-tools {
+  position: absolute; top: 14px; left: 14px; z-index: 5;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.viewport-tools button {
+  width: 38px; height: 38px;
+  background: #11161dcc; border: 1px solid var(--line); border-radius: 8px;
+  color: var(--text); cursor: pointer; font-size: 15px;
+}
+.viewport-tools button:hover { border-color: var(--green); }
+
+.loading {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: var(--muted); background: #0c0f14cc; z-index: 8;
+}
+.loading.hidden { display: none; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.card-head { color: var(--green-2); font-weight: 700; font-size: 12px; letter-spacing: .5px; margin-bottom: 10px; }
+.card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.card li { color: var(--muted); font-size: 13px; }
+.card li b { color: var(--text); float: right; }
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+}

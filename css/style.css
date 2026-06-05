@@ -48,8 +48,11 @@ html, body {
   display: grid; place-items: center; font-style: normal; font-size: 12px;
   background: var(--panel-2); color: var(--muted);
 }
+.step { cursor: pointer; transition: color .12s; }
+.step:hover { color: var(--text); }
 .step.active { color: var(--green-2); }
 .step.active i { background: var(--green); color: #fff; }
+.viewport-tools button.active { border-color: var(--green); color: var(--green-2); background: #16241480; }
 
 .github { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; }
 .github small { display: block; color: var(--muted); font-size: 11px; }

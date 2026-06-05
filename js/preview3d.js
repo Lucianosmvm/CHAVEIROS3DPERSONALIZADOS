@@ -42,32 +42,51 @@ export class Preview3D {
     this._loop();
   }
 
-  // Substitui o objeto exibido. `object` = THREE.Object3D já montado.
-  setObject(object) {
+  // Substitui o objeto exibido. `frame=true` reenquadra a câmera;
+  // `false` mantém a rotação/zoom atual (ex.: ao mexer um slider).
+  setObject(object, frame = true) {
+    this._disposeGroup();
     this.group.clear();
     this.group.add(object);
-    this.frameObject(object);
+    this._center(object);
+    if (frame || !this._homeDist) this._frameCamera(object);
   }
 
-  // Ajusta câmera para enquadrar o objeto.
-  frameObject(object) {
+  // Centraliza o objeto na origem sem mexer na câmera.
+  _center(object) {
+    const box = new THREE.Box3().setFromObject(object);
+    const center = box.getCenter(new THREE.Vector3());
+    object.position.sub(center);
+  }
+
+  // Posiciona a câmera em 3/4 (ângulo) para a profundidade ficar óbvia.
+  _frameCamera(object) {
     const box = new THREE.Box3().setFromObject(object);
     const size = box.getSize(new THREE.Vector3());
-    const center = box.getCenter(new THREE.Vector3());
-    object.position.sub(center); // centraliza o objeto na origem
-
     const maxDim = Math.max(size.x, size.y, size.z);
-    const dist = (maxDim / 2) / Math.tan((this.camera.fov * Math.PI) / 360);
-    this.camera.position.set(0, 0, dist * 1.8);
+    const dist = (maxDim / 2) / Math.tan((this.camera.fov * Math.PI) / 360) * 1.8;
+    // Vista angulada: direita, um pouco acima, à frente.
+    this.camera.position.set(dist * 0.55, dist * 0.35, dist * 0.85);
     this.controls.target.set(0, 0, 0);
     this.controls.update();
-    this._homeDist = dist * 1.8;
+    this._homeDist = dist;
+    this._homePos = this.camera.position.clone();
   }
 
   resetCamera() {
-    this.camera.position.set(0, 0, this._homeDist || 160);
+    if (this._homePos) this.camera.position.copy(this._homePos);
+    else this.camera.position.set(0, 0, this._homeDist || 160);
     this.controls.target.set(0, 0, 0);
+    this.setDragMode("rotate");
     this.controls.update();
+  }
+
+  // Define o que o arraste esquerdo faz: girar, mover (pan) ou zoom (dolly).
+  setDragMode(mode) {
+    const M = THREE.MOUSE;
+    this.dragMode = mode;
+    this.controls.mouseButtons.LEFT =
+      mode === "pan" ? M.PAN : mode === "dolly" ? M.DOLLY : M.ROTATE;
   }
 
   setAutoRotate(on) {
@@ -82,6 +101,12 @@ export class Preview3D {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
+  }
+
+  _disposeGroup() {
+    this.group.traverse((o) => {
+      if (o.isMesh) o.geometry?.dispose();
+    });
   }
 
   _loop() {
